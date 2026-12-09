@@ -3,10 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal Lost & Found Universitas Internasional Batam">
     <title>UIB L&amp;F — Portal Lost &amp; Found Kampus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Supabase JS v2 -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Supabase JS v2 & Lucide Icons (versi dikunci) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+    <script src="https://unpkg.com/lucide@0.469.0"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,17 +18,37 @@
     <!-- NAVBAR -->
     <header class="navbar">
         <div class="nav-container">
-            <div class="brand" data-goto="beranda">
-                <div class="brand-icon">🔍</div>
-                <span>UIB L&amp;F</span>
+            <div class="brand" data-goto="beranda" tabindex="0" role="button">
+                <div class="brand-icon">
+                    <i data-lucide="compass"></i>
+                </div>
+                <div class="brand-text">
+                    <span>UIB L&amp;F</span>
+                    <small>Universitas Internasional Batam</small>
+                </div>
             </div>
             <nav class="nav-links" id="portalNav" style="display:none;">
-                <button type="button" class="nav-link" data-goto="beranda">Beranda</button>
-                <button type="button" class="nav-link" data-goto="katalog">Katalog Barang</button>
-                <button type="button" class="nav-link" data-goto="lapor">Lapor Barang</button>
+                <button type="button" class="nav-link" data-goto="beranda">
+                    <i data-lucide="home"></i>
+                    <span>Beranda</span>
+                </button>
+                <button type="button" class="nav-link" data-goto="katalog">
+                    <i data-lucide="layout-grid"></i>
+                    <span>Katalog Barang</span>
+                </button>
+                <button type="button" class="nav-link" data-goto="lapor">
+                    <i data-lucide="file-plus-2"></i>
+                    <span>Lapor Barang</span>
+                </button>
                 <span id="authBadge" class="auth-pill" style="display:none;"></span>
-                <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Keluar</button>
+                <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">
+                    <i data-lucide="log-out"></i>
+                    <span>Keluar</span>
+                </button>
             </nav>
+            <button type="button" class="btn btn-outline icon-btn" id="themeBtn" aria-label="Ganti tema" title="Ganti tema">
+                <i data-lucide="moon"></i>
+            </button>
         </div>
     </header>
 
@@ -34,30 +58,31 @@
         <section id="view-login" class="page-view active">
             <div class="login-shell">
                 <div class="login-card">
-                    <div class="login-badge">🎓 Portal Civitas UIB</div>
-                    <h1 class="login-title">Masuk ke UIB L&amp;F</h1>
-                    <p class="login-subtitle">Login terlebih dahulu untuk mengakses portal dan melaporkan barang hilang atau temuan.</p>
-
-                    <div class="demo-box">
-                        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
-                            <strong>Akun Demo Prototype</strong>
-                            <button type="button" class="btn btn-outline btn-sm" id="fillDemoBtn">⚡ Isi Otomatis</button>
-                        </div>
-                        <div>Email: <code>demo@uib.edu</code></div>
-                        <div>Password: <code>uib123</code></div>
+                    <div class="login-badge">
+                        <i data-lucide="graduation-cap"></i>
+                        <span>Portal Civitas UIB</span>
                     </div>
+                    <h1 class="login-title">Masuk ke UIB L&amp;F</h1>
+                    <p class="login-subtitle">Masuk menggunakan akun civitas untuk melapor, mengedit laporan, memproses klaim, dan mengecek arsip.</p>
 
                     <form id="loginForm">
                         <div class="form-group">
                             <label for="loginEmail">Email Kampus / Admin UIB</label>
-                            <input type="email" id="loginEmail" class="form-control" value="demo@uib.edu" required>
+                            <div class="input-icon-wrap">
+                                <i data-lucide="mail"></i>
+                                <input type="email" id="loginEmail" class="form-control with-icon" autocomplete="email" placeholder="nama@uib.edu" required>
+                            </div>
                         </div>
                         <div class="form-group">
                             <label for="loginPassword">Password</label>
-                            <input type="password" id="loginPassword" class="form-control" value="uib123" required>
+                            <div class="input-icon-wrap">
+                                <i data-lucide="lock"></i>
+                                <input type="password" id="loginPassword" class="form-control with-icon" autocomplete="current-password" placeholder="Password" required>
+                            </div>
                         </div>
-                        <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">
-                            🔐 Masuk &amp; Lanjutkan
+                        <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block" style="margin-top:0.5rem;">
+                            <i data-lucide="shield-check"></i>
+                            <span>Masuk &amp; Lanjutkan</span>
                         </button>
                     </form>
                 </div>
@@ -67,91 +92,175 @@
         <!-- 1. HALAMAN BERANDA -->
         <section id="view-beranda" class="page-view">
             <div class="hero">
-                <span class="hero-badge">🎓 UIB L&amp;F — Lost &amp; Found System</span>
+                <span class="hero-badge">
+                    <i data-lucide="shield"></i>
+                    <span>UIB L&amp;F — Lost &amp; Found System</span>
+                </span>
                 <h1>Kehilangan Barang di Kampus UIB? Atau Menemukan Milik Orang Lain?</h1>
-                <p>Platform terpusat civitas akademika Universitas Internasional Batam untuk mempertemukan kembali barang tertinggal dengan pemilik sahnya secara cepat dan aman.</p>
-                <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-                    <button type="button" class="btn btn-white" data-goto="katalog">🔎 Cari Barang Hilang</button>
-                    <button type="button" class="btn btn-glass" data-goto="lapor">➕ Upload Barang Temuan / Hilang</button>
+                <p>Platform terpusat civitas akademika Universitas Internasional Batam untuk mempertemukan kembali barang tertinggal dengan pemilik sahnya secara cepat, transparan, dan terarsip.</p>
+                <div class="hero-actions">
+                    <button type="button" class="btn btn-white" data-goto="katalog">
+                        <i data-lucide="search"></i>
+                        <span>Cari Barang Hilang</span>
+                    </button>
+                    <button type="button" class="btn btn-glass" data-goto="lapor">
+                        <i data-lucide="plus-circle"></i>
+                        <span>Upload Barang Temuan / Hilang</span>
+                    </button>
                 </div>
             </div>
 
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-value" id="statTotal">0</div>
-                    <div class="stat-label">Barang Aktif Terdaftar</div>
+                    <div class="stat-top">
+                        <span class="stat-label">Barang Aktif Terdaftar</span>
+                        <div class="stat-icon blue"><i data-lucide="package"></i></div>
+                    </div>
+                    <div class="stat-value" id="statTotal">–</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value" style="color:#10b981;" id="statFound">0</div>
-                    <div class="stat-label">Barang Ditemukan (Aktif)</div>
+                    <div class="stat-top">
+                        <span class="stat-label">Barang Ditemukan (Aktif)</span>
+                        <div class="stat-icon green"><i data-lucide="check-circle-2"></i></div>
+                    </div>
+                    <div class="stat-value green" id="statFound">–</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value" style="color:#f59e0b;" id="statLost">0</div>
-                    <div class="stat-label">Barang Sedang Dicari</div>
+                    <div class="stat-top">
+                        <span class="stat-label">Barang Sedang Dicari</span>
+                        <div class="stat-icon amber"><i data-lucide="alert-circle"></i></div>
+                    </div>
+                    <div class="stat-value amber" id="statLost">–</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Arsip Klaim Selesai</span>
+                        <div class="stat-icon indigo"><i data-lucide="archive"></i></div>
+                    </div>
+                    <div class="stat-value indigo" id="statDone">–</div>
                 </div>
             </div>
 
-            <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem;">Cara Kerja UIB L&amp;F</h2>
+            <h2 class="section-heading">Cara Kerja UIB L&amp;F</h2>
             <div class="steps-grid">
                 <div class="step-card">
                     <div class="step-number">1</div>
                     <h3>Login Akun UIB</h3>
-                    <p>Masuk menggunakan akun civitas UIB agar setiap laporan terverifikasi dan mencegah laporan palsu.</p>
+                    <p>Masuk menggunakan akun civitas UIB agar setiap pelaporan, edit data, dan klaim barang tercatat dengan jelas.</p>
                 </div>
                 <div class="step-card">
                     <div class="step-number">2</div>
                     <h3>Unggah &amp; Cari di Katalog</h3>
-                    <p>Laporkan barang temuan/hilang atau cari barang berdasarkan nama dan lokasi gedung di UIB.</p>
+                    <p>Laporkan barang beserta deskripsi, waktu, dan foto (opsional), lalu cari memakai kata kunci atau filter kategori.</p>
                 </div>
                 <div class="step-card">
                     <div class="step-number">3</div>
-                    <h3>Klaim &amp; Verifikasi Admin</h3>
-                    <p>Terhubung dengan pelapor dan selesaikan serah terima melalui admin agar riwayat pengambil tercatat.</p>
+                    <h3>Catat Nama &amp; NPM di Arsip</h3>
+                    <p>Saat diklaim, nama dan NPM pengambil dicatat lalu dipindahkan ke Arsip Selesai agar riwayat klaim mudah diverifikasi.</p>
                 </div>
             </div>
         </section>
 
         <!-- 2. HALAMAN KATALOG BARANG -->
         <section id="view-katalog" class="page-view">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.5rem; flex-wrap:wrap; gap:1rem;">
+            <div class="catalog-header">
                 <div>
-                    <h2 style="font-size: 1.6rem; font-weight: 800;">Katalog Barang Kampus</h2>
-                    <p style="color:var(--text-muted);" id="catalogSubtitle">Cari barang temuan atau laporan kehilangan aktif di UIB</p>
+                    <h2 class="section-title">Katalog Barang Kampus</h2>
+                    <p class="section-subtitle" id="catalogSubtitle">Cari barang temuan atau laporan kehilangan aktif di UIB</p>
                 </div>
-                <button type="button" class="btn btn-primary" data-goto="lapor">➕ Buat Laporan Baru</button>
+                <button type="button" class="btn btn-primary" data-goto="lapor">
+                    <i data-lucide="plus"></i>
+                    <span>Buat Laporan Baru</span>
+                </button>
             </div>
 
             <div class="filter-panel">
-                <input type="text" id="searchInput" class="search-input" placeholder="🔍 Ketik nama barang atau gedung (misal: KTM, Charger, Gedung B)...">
-                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                    <button type="button" class="filter-btn active" data-filter="all">Semua Aktif</button>
-                    <button type="button" class="filter-btn" data-filter="found">🟢 Ditemukan</button>
-                    <button type="button" class="filter-btn" data-filter="lost">🟠 Dicari</button>
-                    <button type="button" class="filter-btn" id="archiveFilterBtn" data-filter="done" style="display:none;">📁 Arsip Selesai</button>
+                <div class="search-grid">
+                    <div class="search-field">
+                        <label for="searchInput" class="sr-only">Cari kata kunci</label>
+                        <div class="input-icon-wrap">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="searchInput" class="search-input with-icon" placeholder="Ketik nama barang, deskripsi, atau gedung (misal: KTM, iPhone, Gedung B)...">
+                        </div>
+                    </div>
+
+                    <div class="category-field">
+                        <label for="categoryFilterSelect" class="sr-only">Filter kategori</label>
+                        <div class="input-icon-wrap">
+                            <i data-lucide="tag"></i>
+                            <select id="categoryFilterSelect" class="form-control with-icon">
+                                <option value="all">Semua Kategori</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-row">
+                    <div class="filter-tabs">
+                        <button type="button" class="filter-btn active" data-filter="all">
+                            <i data-lucide="layers"></i>
+                            <span>Semua Aktif</span>
+                        </button>
+                        <button type="button" class="filter-btn" data-filter="found">
+                            <i data-lucide="package-check"></i>
+                            <span>Ditemukan</span>
+                        </button>
+                        <button type="button" class="filter-btn" data-filter="lost">
+                            <i data-lucide="search-x"></i>
+                            <span>Dicari</span>
+                        </button>
+                        <button type="button" class="filter-btn" id="archiveFilterBtn" data-filter="done">
+                            <i data-lucide="archive"></i>
+                            <span>Arsip Selesai</span>
+                        </button>
+                    </div>
+                    <div class="sort-wrap">
+                        <label for="sortSelect" class="sr-only">Urutkan</label>
+                        <select id="sortSelect" class="form-control">
+                            <option value="new">Terbaru dulu</option>
+                            <option value="old">Terlama dulu</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="archiveNotice" class="archive-banner" style="display:none;">
+                <i data-lucide="info"></i>
+                <div>
+                    <strong>Arsip Selesai:</strong> Barang yang sudah diklaim tidak lagi tampil di katalog aktif. Mahasiswa dapat memeriksa riwayat pengambil (nama dan NPM disamarkan sebagian, serta waktu klaim) di sini lalu menghubungi admin bila menemukan indikasi salah klaim.
                 </div>
             </div>
 
             <div class="items-grid" id="catalogGrid"></div>
+
+            <div class="load-more-wrap" id="loadMoreWrap">
+                <button type="button" class="btn btn-outline" id="loadMoreBtn">
+                    <i data-lucide="chevrons-down"></i>
+                    <span>Muat Lebih Banyak</span>
+                </button>
+            </div>
         </section>
 
         <!-- 3. HALAMAN LAPOR BARANG -->
         <section id="view-lapor" class="page-view">
             <div class="form-card">
-                <h2 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 0.4rem;">Formulir Laporan Barang</h2>
-                <p style="color:var(--text-muted); margin-bottom: 1.5rem;">Isi data dengan lengkap agar pemilik atau penemu dapat segera menghubungi kamu.</p>
+                <h2 class="section-title" style="margin-bottom:0.35rem;">Formulir Laporan Barang</h2>
+                <p class="section-subtitle" style="margin-bottom:1.5rem;">Isi detail barang agar pemilik atau penemu dapat segera mengenali dan menghubungi kamu.</p>
 
                 <form id="reportForm">
                     <div class="form-group">
                         <label for="reportType">Jenis Laporan</label>
                         <select id="reportType" class="form-control">
-                            <option value="found">🟢 Saya Menemukan Barang</option>
-                            <option value="lost">🟠 Saya Kehilangan Barang</option>
+                            <option value="found">Saya Menemukan Barang</option>
+                            <option value="lost">Saya Kehilangan Barang</option>
                         </select>
                     </div>
+
                     <div class="form-group">
                         <label for="itemName">Nama Barang *</label>
-                        <input type="text" id="itemName" class="form-control" placeholder="Contoh: Dompet Kulit Hitam / KTM Sistem Informasi" required>
+                        <input type="text" id="itemName" class="form-control" maxlength="100" placeholder="Contoh: iPhone 13 Hitam / Dompet Kulit / KTM" required>
                     </div>
+
                     <div class="form-group">
                         <label for="itemCategory">Kategori *</label>
                         <select id="itemCategory" class="form-control">
@@ -159,19 +268,53 @@
                             <option value="Elektronik">Elektronik</option>
                             <option value="Kunci & Aksesoris">Kunci &amp; Aksesoris</option>
                             <option value="Perlengkapan Pribadi">Perlengkapan Pribadi</option>
+                            <option value="Lainnya">Lainnya (Ketik Sendiri)</option>
                         </select>
                     </div>
+
+                    <div class="form-group" id="customCategoryGroup" style="display:none;">
+                        <label for="customCategoryInput">Tulis Kategori Sendiri *</label>
+                        <input type="text" id="customCategoryInput" class="form-control" maxlength="50" placeholder="Contoh: Botol Minum / Payung / Kacamata / Alat Tulis">
+                        <small class="form-hint">Kategori kustom akan tersimpan dan bisa dipilih di filter kategori maupun pencarian.</small>
+                    </div>
+
                     <div class="form-group">
                         <label for="itemLocation">Lokasi di UIB *</label>
-                        <input type="text" id="itemLocation" class="form-control" placeholder="Contoh: Gedung A Lantai 2 / Kantin UIB" required>
+                        <input type="text" id="itemLocation" class="form-control" maxlength="120" placeholder="Contoh: Gedung A Lantai 2 / Perpustakaan / Kantin UIB" required>
                     </div>
+
+                    <div class="form-group">
+                        <label for="itemDescription">Deskripsi Barang *</label>
+                        <textarea id="itemDescription" class="form-control" rows="3" maxlength="500" placeholder="Tuliskan ciri-ciri barang, warna, merek, atau kondisi saat ditemukan/hilang..." required></textarea>
+                    </div>
+
                     <div class="form-group">
                         <label for="itemContact">No. WhatsApp Aktif *</label>
-                        <input type="tel" id="itemContact" class="form-control" placeholder="08xxxxxxxxxx" required>
+                        <input type="tel" id="itemContact" class="form-control" inputmode="tel" minlength="9" maxlength="16" placeholder="08xxxxxxxxxx atau 628xxxxxxxxxx" required>
+                        <small class="form-hint">Nomor akan otomatis terhubung ke tautan chat WhatsApp.</small>
                     </div>
-                    <div style="display:flex; gap:0.75rem; margin-top:1.5rem;">
-                        <button type="submit" id="submitReportBtn" class="btn btn-primary" style="flex:1;">🚀 Publikasikan Laporan</button>
-                        <button type="button" class="btn btn-outline" data-goto="beranda">Batal</button>
+
+                    <div class="form-group">
+                        <label for="itemPhoto">Foto Barang (Opsional)</label>
+                        <input type="file" id="itemPhoto" class="form-control file-input" accept="image/*">
+                        <small class="form-hint">Boleh dikosongkan. Foto otomatis dikompres sebelum diunggah, jadi hemat kuota.</small>
+                        <div id="photoPreviewWrap" class="photo-preview-wrap" style="display:none;">
+                            <img id="photoPreviewImg" alt="Preview foto barang">
+                            <button type="button" class="btn btn-outline btn-sm" id="clearPhotoBtn">
+                                <i data-lucide="x"></i>
+                                <span>Hapus Foto</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submitReportBtn" class="btn btn-primary" style="flex:1;">
+                            <i data-lucide="send"></i>
+                            <span>Publikasikan Laporan</span>
+                        </button>
+                        <button type="button" class="btn btn-outline" data-goto="beranda">
+                            <span>Batal</span>
+                        </button>
                     </div>
                 </form>
             </div>
@@ -179,27 +322,131 @@
 
     </main>
 
-    <!-- MODAL TANDAI SELESAI (KHUSUS ADMIN) -->
-    <div id="completeModal" class="modal-backdrop">
+    <!-- MODAL KLAIM BARANG -->
+    <div id="completeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="completeTitle">
         <div class="modal-card">
-            <h3 style="font-size:1.25rem; font-weight:800; margin-bottom:0.35rem;">✅ Tandai Barang Selesai</h3>
-            <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:1.1rem;" id="completeModalItemName"></p>
+            <div class="modal-header-icon success">
+                <i data-lucide="user-check"></i>
+            </div>
+            <h3 class="modal-title" id="completeTitle">Konfirmasi Klaim Barang</h3>
+            <p class="modal-subtitle" id="completeModalItemName"></p>
+            <p class="modal-note">Setelah disimpan, data pengambil tercatat dan laporan otomatis pindah ke <strong>Arsip Selesai</strong>.</p>
 
             <form id="completeForm">
                 <input type="hidden" id="completeItemId">
                 <div class="form-group">
-                    <label for="pickerName">Nama &amp; NIM Pengambil / Pemilik Sah *</label>
-                    <input type="text" id="pickerName" class="form-control" placeholder="Contoh: Budi Santoso - 2331001" required>
+                    <label for="pickerName">Nama Lengkap Pengambil *</label>
+                    <input type="text" id="pickerName" class="form-control" maxlength="100" placeholder="Contoh: Budi Santoso" required>
                 </div>
-                <div style="display:flex; gap:0.6rem; margin-top:1.25rem;">
-                    <button type="submit" id="saveCompleteBtn" class="btn btn-success" style="flex:1;">Simpan &amp; Arsipkan</button>
+                <div class="form-group">
+                    <label for="pickerNpm">NPM Pengambil *</label>
+                    <input type="text" id="pickerNpm" class="form-control" maxlength="20" placeholder="Contoh: 2331001" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" id="saveCompleteBtn" class="btn btn-success" style="flex:1;">
+                        <i data-lucide="archive"></i>
+                        <span>Simpan &amp; Pindahkan ke Arsip</span>
+                    </button>
                     <button type="button" class="btn btn-outline" id="cancelCompleteBtn">Batal</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <div id="toast" class="toast"></div>
+    <!-- MODAL EDIT LAPORAN (ADMIN) -->
+    <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+        <div class="modal-card modal-card-lg">
+            <div class="modal-header-icon primary">
+                <i data-lucide="pencil"></i>
+            </div>
+            <h3 class="modal-title" id="editTitle">Edit Laporan Barang</h3>
+            <p class="modal-subtitle">Perbaiki bagian yang salah ketik lalu simpan perubahan.</p>
+
+            <form id="editForm">
+                <input type="hidden" id="editItemId">
+                <div class="form-group">
+                    <label for="editReportType">Jenis Laporan</label>
+                    <select id="editReportType" class="form-control">
+                        <option value="found">Saya Menemukan Barang</option>
+                        <option value="lost">Saya Kehilangan Barang</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editItemName">Nama Barang *</label>
+                    <input type="text" id="editItemName" class="form-control" maxlength="100" required>
+                </div>
+                <div class="form-group">
+                    <label for="editItemCategory">Kategori *</label>
+                    <select id="editItemCategory" class="form-control">
+                        <option value="Dokumen & KTM">Dokumen &amp; KTM</option>
+                        <option value="Elektronik">Elektronik</option>
+                        <option value="Kunci & Aksesoris">Kunci &amp; Aksesoris</option>
+                        <option value="Perlengkapan Pribadi">Perlengkapan Pribadi</option>
+                        <option value="Lainnya">Lainnya (Ketik Sendiri)</option>
+                    </select>
+                </div>
+                <div class="form-group" id="editCustomCategoryGroup" style="display:none;">
+                    <label for="editCustomCategoryInput">Tulis Kategori Sendiri *</label>
+                    <input type="text" id="editCustomCategoryInput" class="form-control" maxlength="50" placeholder="Ketik kategori barang...">
+                </div>
+                <div class="form-group">
+                    <label for="editItemLocation">Lokasi di UIB *</label>
+                    <input type="text" id="editItemLocation" class="form-control" maxlength="120" required>
+                </div>
+                <div class="form-group">
+                    <label for="editItemDescription">Deskripsi Barang *</label>
+                    <textarea id="editItemDescription" class="form-control" rows="3" maxlength="500" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="editItemContact">No. WhatsApp Aktif *</label>
+                    <input type="tel" id="editItemContact" class="form-control" inputmode="tel" minlength="9" maxlength="16" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" id="saveEditBtn" class="btn btn-primary" style="flex:1;">
+                        <i data-lucide="save"></i>
+                        <span>Simpan Perubahan</span>
+                    </button>
+                    <button type="button" class="btn btn-outline" id="cancelEditBtn">Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DETAIL BARANG -->
+    <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <div class="modal-card modal-card-lg">
+            <div id="detailBody"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" id="shareBtn">
+                    <i data-lucide="share-2"></i>
+                    <span>Bagikan</span>
+                </button>
+                <button type="button" class="btn btn-outline" id="closeDetailBtn">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- POP-UP BERHASIL UPLOAD -->
+    <div id="uploadSuccessModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+        <div class="modal-card popup-success-card">
+            <div class="popup-check-ring">
+                <i data-lucide="check"></i>
+            </div>
+            <h3 class="modal-title" id="successTitle" style="text-align:center;">Laporan Berhasil Diupload!</h3>
+            <p class="popup-desc" id="uploadSuccessDetail">Laporan barang kamu sudah tersimpan dan tampil di katalog UIB L&amp;F.</p>
+            <div class="modal-actions" style="justify-content:center;">
+                <button type="button" class="btn btn-primary" id="goToCatalogFromPopup">
+                    <i data-lucide="layout-grid"></i>
+                    <span>Lihat di Katalog</span>
+                </button>
+                <button type="button" class="btn btn-outline" id="closeSuccessPopupBtn">
+                    <span>Tutup</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <footer class="footer">
         <p>© 2026 UIB L&amp;F — Universitas Internasional Batam Lost &amp; Found System.</p>
