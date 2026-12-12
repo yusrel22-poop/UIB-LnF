@@ -40,6 +40,14 @@
                     <i data-lucide="file-plus-2"></i>
                     <span>Lapor Barang</span>
                 </button>
+                <button type="button" class="nav-link" data-goto="saya">
+                    <i data-lucide="folder-open"></i>
+                    <span>Laporan Saya</span>
+                </button>
+                <button type="button" class="nav-link" data-goto="dashboard" id="navDashboard" style="display:none;">
+                    <i data-lucide="bar-chart-3"></i>
+                    <span>Dashboard</span>
+                </button>
                 <span id="authBadge" class="auth-pill" style="display:none;"></span>
                 <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">
                     <i data-lucide="log-out"></i>
@@ -62,10 +70,16 @@
                         <i data-lucide="graduation-cap"></i>
                         <span>Portal Civitas UIB</span>
                     </div>
-                    <h1 class="login-title">Masuk ke UIB L&amp;F</h1>
-                    <p class="login-subtitle">Masuk menggunakan akun civitas untuk melapor, mengedit laporan, memproses klaim, dan mengecek arsip.</p>
+                    <h1 class="login-title" id="authTitle">Masuk ke UIB L&amp;F</h1>
+                    <p class="login-subtitle" id="authSubtitle">Masuk menggunakan akun civitas untuk melapor, mengedit laporan, memproses klaim, dan mengecek arsip.</p>
 
-                    <form id="loginForm">
+                    <div class="auth-tabs" role="tablist">
+                        <button type="button" class="auth-tab active" data-auth-tab="login" role="tab">Masuk</button>
+                        <button type="button" class="auth-tab" data-auth-tab="register" role="tab">Daftar Akun</button>
+                    </div>
+
+                    <!-- FORM MASUK -->
+                    <form id="loginForm" class="auth-form active" data-auth-form="login">
                         <div class="form-group">
                             <label for="loginEmail">Email Kampus / Admin UIB</label>
                             <div class="input-icon-wrap">
@@ -83,6 +97,76 @@
                         <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block" style="margin-top:0.5rem;">
                             <i data-lucide="shield-check"></i>
                             <span>Masuk &amp; Lanjutkan</span>
+                        </button>
+                        <button type="button" class="link-btn" data-auth-tab="forgot">Lupa password?</button>
+                    </form>
+
+                    <!-- FORM DAFTAR -->
+                    <form id="registerForm" class="auth-form" data-auth-form="register">
+                        <div class="form-group">
+                            <label for="registerName">Nama Lengkap</label>
+                            <div class="input-icon-wrap">
+                                <i data-lucide="user"></i>
+                                <input type="text" id="registerName" class="form-control with-icon" autocomplete="name" maxlength="100" placeholder="Nama sesuai KTM" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email Kampus</label>
+                            <div class="input-icon-wrap">
+                                <i data-lucide="mail"></i>
+                                <input type="email" id="registerEmail" class="form-control with-icon" autocomplete="email" placeholder="nama@uib.edu atau npm@uib.ac.id" required>
+                            </div>
+                            <small class="form-hint">Hanya email @uib.edu atau @uib.ac.id yang bisa mendaftar.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Password</label>
+                            <div class="input-icon-wrap">
+                                <i data-lucide="lock"></i>
+                                <input type="password" id="registerPassword" class="form-control with-icon" autocomplete="new-password" minlength="8" placeholder="Minimal 8 karakter" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword2">Ulangi Password</label>
+                            <div class="input-icon-wrap">
+                                <i data-lucide="lock-keyhole"></i>
+                                <input type="password" id="registerPassword2" class="form-control with-icon" autocomplete="new-password" minlength="8" placeholder="Ketik ulang password" required>
+                            </div>
+                        </div>
+                        <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-block" style="margin-top:0.5rem;">
+                            <i data-lucide="user-plus"></i>
+                            <span>Buat Akun</span>
+                        </button>
+                    </form>
+
+                    <!-- FORM LUPA PASSWORD -->
+                    <form id="forgotForm" class="auth-form" data-auth-form="forgot">
+                        <div class="form-group">
+                            <label for="forgotEmail">Email Kampus</label>
+                            <div class="input-icon-wrap">
+                                <i data-lucide="mail"></i>
+                                <input type="email" id="forgotEmail" class="form-control with-icon" autocomplete="email" placeholder="nama@uib.edu" required>
+                            </div>
+                            <small class="form-hint">Kami kirim link untuk membuat password baru ke email ini.</small>
+                        </div>
+                        <button type="submit" id="forgotSubmitBtn" class="btn btn-primary btn-block">
+                            <i data-lucide="send"></i>
+                            <span>Kirim Link Reset</span>
+                        </button>
+                        <button type="button" class="link-btn" data-auth-tab="login">Kembali ke halaman masuk</button>
+                    </form>
+
+                    <!-- FORM PASSWORD BARU (setelah klik link di email) -->
+                    <form id="newPasswordForm" class="auth-form" data-auth-form="newpass">
+                        <div class="form-group">
+                            <label for="newPassword">Password Baru</label>
+                            <div class="input-icon-wrap">
+                                <i data-lucide="lock"></i>
+                                <input type="password" id="newPassword" class="form-control with-icon" autocomplete="new-password" minlength="8" placeholder="Minimal 8 karakter" required>
+                            </div>
+                        </div>
+                        <button type="submit" id="newPasswordBtn" class="btn btn-primary btn-block">
+                            <i data-lucide="key-round"></i>
+                            <span>Simpan Password Baru</span>
                         </button>
                     </form>
                 </div>
@@ -145,8 +229,8 @@
             <div class="steps-grid">
                 <div class="step-card">
                     <div class="step-number">1</div>
-                    <h3>Login Akun UIB</h3>
-                    <p>Masuk menggunakan akun civitas UIB agar setiap pelaporan, edit data, dan klaim barang tercatat dengan jelas.</p>
+                    <h3>Daftar &amp; Login Akun UIB</h3>
+                    <p>Buat akun dengan email kampus (@uib.edu / @uib.ac.id), lalu masuk agar setiap pelaporan, edit data, dan klaim barang tercatat dengan jelas.</p>
                 </div>
                 <div class="step-card">
                     <div class="step-number">2</div>
@@ -165,7 +249,7 @@
         <section id="view-katalog" class="page-view">
             <div class="catalog-header">
                 <div>
-                    <h2 class="section-title">Katalog Barang Kampus</h2>
+                    <h2 class="section-title">Katalog Barang Kampus <span class="live-pill" id="livePill" title="Katalog diperbarui otomatis"><span class="live-dot"></span>Live</span></h2>
                     <p class="section-subtitle" id="catalogSubtitle">Cari barang temuan atau laporan kehilangan aktif di UIB</p>
                 </div>
                 <button type="button" class="btn btn-primary" data-goto="lapor">
@@ -288,6 +372,8 @@
                         <textarea id="itemDescription" class="form-control" rows="3" maxlength="500" placeholder="Tuliskan ciri-ciri barang, warna, merek, atau kondisi saat ditemukan/hilang..." required></textarea>
                     </div>
 
+                    <div id="matchPanel" class="match-panel" style="display:none;" aria-live="polite"></div>
+
                     <div class="form-group">
                         <label for="itemContact">No. WhatsApp Aktif *</label>
                         <input type="tel" id="itemContact" class="form-control" inputmode="tel" minlength="9" maxlength="16" placeholder="08xxxxxxxxxx atau 628xxxxxxxxxx" required>
@@ -297,7 +383,7 @@
                     <div class="form-group">
                         <label for="itemPhoto">Foto Barang (Opsional)</label>
                         <input type="file" id="itemPhoto" class="form-control file-input" accept="image/*">
-                        <small class="form-hint">Boleh dikosongkan. Foto otomatis dikompres sebelum diunggah, jadi hemat kuota.</small>
+                        <small class="form-hint" id="photoHint">Boleh dikosongkan. Foto otomatis dikompres sebelum diunggah, jadi hemat kuota.</small>
                         <div id="photoPreviewWrap" class="photo-preview-wrap" style="display:none;">
                             <img id="photoPreviewImg" alt="Preview foto barang">
                             <button type="button" class="btn btn-outline btn-sm" id="clearPhotoBtn">
@@ -317,6 +403,67 @@
                         </button>
                     </div>
                 </form>
+            </div>
+        </section>
+
+        <!-- 4. HALAMAN LAPORAN SAYA -->
+        <section id="view-saya" class="page-view">
+            <div class="catalog-header">
+                <div>
+                    <h2 class="section-title">Laporan Saya</h2>
+                    <p class="section-subtitle">Semua laporan yang kamu buat: edit, catat klaim, atau hapus dari sini.</p>
+                </div>
+                <button type="button" class="btn btn-primary" data-goto="lapor">
+                    <i data-lucide="plus"></i>
+                    <span>Buat Laporan Baru</span>
+                </button>
+            </div>
+            <div class="stats-grid mini">
+                <div class="stat-card"><div class="stat-top"><span class="stat-label">Total Laporanku</span><div class="stat-icon blue"><i data-lucide="files"></i></div></div><div class="stat-value" id="myTotal">–</div></div>
+                <div class="stat-card"><div class="stat-top"><span class="stat-label">Masih Aktif</span><div class="stat-icon amber"><i data-lucide="hourglass"></i></div></div><div class="stat-value amber" id="myActive">–</div></div>
+                <div class="stat-card"><div class="stat-top"><span class="stat-label">Sudah Diklaim</span><div class="stat-icon green"><i data-lucide="check-circle-2"></i></div></div><div class="stat-value green" id="myDone">–</div></div>
+            </div>
+            <div class="items-grid" id="myGrid"></div>
+        </section>
+
+        <!-- 5. DASHBOARD ADMIN -->
+        <section id="view-dashboard" class="page-view">
+            <div class="catalog-header">
+                <div>
+                    <h2 class="section-title">Dashboard Admin</h2>
+                    <p class="section-subtitle">Ringkasan laporan UIB L&amp;F dan export data untuk arsip.</p>
+                </div>
+                <div class="dash-actions">
+                    <button type="button" class="btn btn-outline" id="exportAllBtn">
+                        <i data-lucide="download"></i>
+                        <span>Export Semua (CSV)</span>
+                    </button>
+                    <button type="button" class="btn btn-primary" id="exportArchiveBtn">
+                        <i data-lucide="file-spreadsheet"></i>
+                        <span>Export Arsip Klaim (CSV)</span>
+                    </button>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-top"><span class="stat-label">Total Laporan</span><div class="stat-icon blue"><i data-lucide="database"></i></div></div><div class="stat-value" id="dashTotal">–</div></div>
+                <div class="stat-card"><div class="stat-top"><span class="stat-label">Tingkat Berhasil Diklaim</span><div class="stat-icon green"><i data-lucide="percent"></i></div></div><div class="stat-value green" id="dashRate">–</div></div>
+                <div class="stat-card"><div class="stat-top"><span class="stat-label">Rata-rata Waktu Klaim</span><div class="stat-icon amber"><i data-lucide="timer"></i></div></div><div class="stat-value amber" id="dashAvg">–</div></div>
+                <div class="stat-card"><div class="stat-top"><span class="stat-label">Pelapor Berbeda</span><div class="stat-icon indigo"><i data-lucide="users"></i></div></div><div class="stat-value indigo" id="dashUsers">–</div></div>
+            </div>
+            <div class="dash-grid">
+                <div class="form-card dash-card">
+                    <h3 class="dash-title">Laporan per Bulan (6 bulan terakhir)</h3>
+                    <div id="chartMonthly" class="bar-chart"></div>
+                    <div class="chart-legend"><span><i class="lg found"></i>Ditemukan</span><span><i class="lg lost"></i>Hilang</span></div>
+                </div>
+                <div class="form-card dash-card">
+                    <h3 class="dash-title">Laporan per Kategori</h3>
+                    <div id="chartCategory" class="hbar-chart"></div>
+                </div>
+                <div class="form-card dash-card">
+                    <h3 class="dash-title">Lokasi Paling Sering</h3>
+                    <div id="chartLocation" class="hbar-chart"></div>
+                </div>
             </div>
         </section>
 
@@ -396,6 +543,11 @@
                 <div class="form-group">
                     <label for="editItemDescription">Deskripsi Barang *</label>
                     <textarea id="editItemDescription" class="form-control" rows="3" maxlength="500" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="editItemPhoto">Ganti Foto (Opsional)</label>
+                    <input type="file" id="editItemPhoto" class="form-control file-input" accept="image/*">
+                    <small class="form-hint" id="editPhotoHint">Kosongkan kalau foto tidak diganti. Foto lama otomatis dihapus dari penyimpanan.</small>
                 </div>
                 <div class="form-group">
                     <label for="editItemContact">No. WhatsApp Aktif *</label>

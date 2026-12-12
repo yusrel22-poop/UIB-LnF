@@ -1,0 +1,7 @@
+{
+  "name": "uib-lnf-tests",
+  "private": true,
+  "description": "Uji otomatis web UIB L&F dengan Supabase tiruan (tidak menyentuh database asli)",
+  "scripts": { "test": "node uji-web.js" },
+  "devDependencies": { "jsdom": "25.0.1" }
+}
